@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./App.css";
 
 const englishDrive =
@@ -7,6 +8,17 @@ const hinglishDrive =
   "https://drive.google.com/drive/folders/1wQXT0B2CdQrmqthKq-ZbWz6gK86uzWEA";
 
 function App() {
+
+  // Mobile menu ki state
+  // false = menu closed
+  // true = menu open
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Menu link par click hone ke baad menu close karega
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
   return (
     <div className="app">
 
@@ -14,17 +26,30 @@ function App() {
 
       <nav className="navbar">
 
+        {/* Logo and Website Name */}
+
         <div className="brand">
-          <div className="brand-logo">📚</div>
+
+          <div className="brand-logo">
+            📚
+          </div>
 
           <div>
             <h1>Class Notes</h1>
             <p>Your Learning Partner</p>
           </div>
+
         </div>
 
+
+        {/* ================= DESKTOP NAVBAR ================= */}
+
         <div className="nav-links">
-          <a href="#home" className="active">
+
+          <a
+            href="#home"
+            className="active"
+          >
             🏠 Home
           </a>
 
@@ -35,18 +60,61 @@ function App() {
           <a href="#contact">
             ✉️ Contact
           </a>
+
         </div>
 
-        <button className="menu-btn">
-          ☰
+
+        {/* ================= MOBILE MENU BUTTON ================= */}
+
+        <button
+          className="menu-btn"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation menu"
+        >
+          {menuOpen ? "✕" : "☰"}
         </button>
+
+
+        {/* ================= MOBILE MENU ================= */}
+
+        {menuOpen && (
+
+          <div className="mobile-menu">
+
+            <a
+              href="#home"
+              onClick={closeMenu}
+            >
+              🏠 Home
+            </a>
+
+            <a
+              href="#about"
+              onClick={closeMenu}
+            >
+              ℹ️ About
+            </a>
+
+            <a
+              href="#contact"
+              onClick={closeMenu}
+            >
+              ✉️ Contact
+            </a>
+
+          </div>
+
+        )}
 
       </nav>
 
 
       {/* ================= HERO ================= */}
 
-      <section className="hero" id="home">
+      <section
+        className="hero"
+        id="home"
+      >
 
         <div className="hero-content">
 
@@ -111,15 +179,19 @@ function App() {
       </section>
 
 
-      {/* ================= NOTES SECTION ================= */}
+      {/* ================= MAIN CONTENT ================= */}
 
       <main className="main">
+
+        {/* ================= NOTES SECTION ================= */}
 
         <section className="notes-section">
 
           <div className="section-title">
 
-            <h2>Select Your Notes</h2>
+            <h2>
+              Select Your Notes
+            </h2>
 
             <p>
               Choose the language you prefer for studying.
@@ -132,7 +204,7 @@ function App() {
 
           <div className="notes-grid">
 
-            {/* ================= ENGLISH CARD ================= */}
+            {/* ================= ENGLISH NOTES ================= */}
 
             <div className="note-card">
 
@@ -142,7 +214,9 @@ function App() {
 
               <div className="note-content">
 
-                <h3>English Notes</h3>
+                <h3>
+                  English Notes
+                </h3>
 
                 <p>
                   Access daily class notes in English.
@@ -156,7 +230,9 @@ function App() {
                   className="drive-btn"
                 >
                   <span>▶</span>
+
                   Open English Notes
+
                   <b>↗</b>
                 </a>
 
@@ -165,7 +241,7 @@ function App() {
             </div>
 
 
-            {/* ================= HINGLISH CARD ================= */}
+            {/* ================= HINGLISH NOTES ================= */}
 
             <div className="note-card hinglish-card">
 
@@ -175,7 +251,9 @@ function App() {
 
               <div className="note-content">
 
-                <h3>Hinglish Notes</h3>
+                <h3>
+                  Hinglish Notes
+                </h3>
 
                 <p>
                   Access daily class notes in Hinglish.
@@ -189,7 +267,9 @@ function App() {
                   className="drive-btn hinglish-btn"
                 >
                   <span>▶</span>
+
                   Open Hinglish Notes
+
                   <b>↗</b>
                 </a>
 
@@ -204,7 +284,10 @@ function App() {
 
         {/* ================= HOW TO USE ================= */}
 
-        <section className="how-to" id="about">
+        <section
+          className="how-to"
+          id="about"
+        >
 
           <div className="bulb">
             💡
@@ -231,7 +314,10 @@ function App() {
 
       {/* ================= FOOTER ================= */}
 
-      <footer className="footer" id="contact">
+      <footer
+        className="footer"
+        id="contact"
+      >
 
         <div className="footer-left">
 
@@ -240,11 +326,19 @@ function App() {
           </div>
 
           <div>
-            <strong>© 2026 Class Notes</strong>
-            <p>All rights reserved.</p>
+
+            <strong>
+              © 2026 Class Notes
+            </strong>
+
+            <p>
+              All rights reserved.
+            </p>
+
           </div>
 
         </div>
+
 
         <div className="footer-right">
           Thank you for being a part of our learning journey. 🚀
